@@ -42,14 +42,24 @@
     }
     </script>
 
-    <!-- Google Fonts: Anton (Headers) & Space Mono (Metadata) -->
+    <!-- Google Fonts: Anton (Headers), Plus Jakarta Sans (Body), Space Mono (Metadata) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <!-- PERSISTENT EDITORIAL NAVIGATION -->
+    <nav class="site-nav">
+        <a href="#hero" class="nav-logo">DOUBLE FRAME</a>
+        <div class="nav-links">
+            <a href="#collabs-container">WORK</a>
+            <a href="#about">ABOUT</a>
+            <a href="#contact">CONTACT</a>
+        </div>
+    </nav>
 
     <!-- SEAMLESS BACKGROUND CANVAS (ONLY TOP HERO & BOTTOM FOOTER) -->
     <div id="seamless-bg" class="seamless-background">
@@ -73,14 +83,14 @@
                 </pattern>
             </defs>
 
-            <text x="50%" y="32%" text-anchor="middle" dominant-baseline="middle" 
-                  font-family="'Anton', sans-serif" font-size="205" font-weight="900" 
+            <text x="50%" y="29%" text-anchor="middle" dominant-baseline="middle" 
+                  font-family="'Anton', sans-serif" font-size="225" font-weight="900" 
                   letter-spacing="2" fill="url(#hero-photo-pattern)" 
                   stroke="rgba(255, 255, 255, 0.55)" stroke-width="2.5" paint-order="stroke fill">
                 DOUBLE
             </text>
-            <text x="50%" y="70%" text-anchor="middle" dominant-baseline="middle" 
-                  font-family="'Anton', sans-serif" font-size="205" font-weight="900" 
+            <text x="50%" y="71%" text-anchor="middle" dominant-baseline="middle" 
+                  font-family="'Anton', sans-serif" font-size="225" font-weight="900" 
                   letter-spacing="2" fill="url(#hero-photo-pattern)" 
                   stroke="rgba(255, 255, 255, 0.55)" stroke-width="2.5" paint-order="stroke fill">
                 FRAME
@@ -98,7 +108,7 @@
             
             <!-- Column 1: Sideways Header -->
             <div class="col-text" style="display: flex; justify-content: center; align-items: center;">
-                <h2 class="massive-text txt-acid-lime sideways-text">HUMAN</h2>
+                <h2 class="massive-text txt-accent sideways-text">HUMAN</h2>
             </div>
 
             <!-- Column 2: The Portrait -->
@@ -111,8 +121,14 @@
                 <p>Hello there! I'm Gorik, the human behind Double Frame. Think of it as my creative playground, where photography, film, and 3D/VFX collide in (mostly) happy accidents.</p>
                 <p>I've been on a bit of a visual adventure, from childhood camera escapades to wrangling 3D models & animation, and even sneaking some 'invisible' VFX into a feature film. Turns out, all those random skills actually play surprisingly well together.</p>
                 <p>So, why 'Double Frame'? It's a nod to a VFX technique that slows down footage for that extra bit of cinematic magic. If you're looking for someone who can juggle pixels, light, and stories with a healthy dose of 'wait, that actually worked?', then let's make something happen!</p>
-                <br>
-                <p class="metadata txt-acid-lime" style="font-weight: 700;">BASED IN LEUVEN, BELGIUM</p>
+                
+                <div class="skills-list metadata">
+                    <span class="skill-tag">[ PHOTOGRAPHY ]</span>
+                    <span class="skill-tag">[ VIDEOGRAPHY ]</span>
+                    <span class="skill-tag">[ 3D & VFX ]</span>
+                </div>
+
+                <p class="metadata txt-accent" style="font-weight: 700;">BASED IN LEUVEN, BELGIUM</p>
             </div>
             
         </div>
@@ -120,11 +136,14 @@
 
     <!-- CONTACT / FOOTER -->
     <footer id="contact" class="poster-screen footer-layout">
-        <h2 class="massive-text txt-acid-lime">LET'S<br>WORK</h2>
+        <h2 class="massive-text txt-accent">LET'S<br>WORK</h2>
         <div class="contact-details metadata txt-white">
-            <p><a href="mailto:gorik@doubleframe.com">GORIK@DOUBLEFRAME.COM</a></p>
-            <p><a href="https://www.instagram.com/doubleframe.be/" target="_blank">INSTAGRAM: @DOUBLEFRAME.BE</a></p>
-            <p><a href="https://doubleframe.myportfolio.com/" target="_blank">FULL ARCHIVE</a></p>
+            <p class="email-wrapper">
+                <a href="mailto:gorik@doubleframe.com" id="copy-email-btn" title="Click to copy email">GORIK@DOUBLEFRAME.COM</a>
+                <span id="copy-toast" class="copy-toast">COPIED!</span>
+            </p>
+            <p><a href="https://www.instagram.com/doubleframe.be/" target="_blank">INSTAGRAM: @DOUBLEFRAME.BE ↗</a></p>
+            <p><a href="https://doubleframe.myportfolio.com/" target="_blank">FULL ARCHIVE ↗</a></p>
             <br>
             <a href="mailto:gorik@doubleframe.com" class="btn">REACH OUT</a>
         </div>

@@ -14,39 +14,38 @@ document.addEventListener("DOMContentLoaded", () => {
     let currentGallery = [];
     let currentIndex = 0;
 
-    // 1. Build the Collabs HTML dynamically (Transparent Sections over Fixed Seamless Canvas)
+    // 1. Build the Collabs HTML dynamically (High-End Editorial Horizontal Split Layout)
     portfolioData.forEach((collab, index) => {
         const isEven = index % 2 === 0;
         const section = document.createElement("section");
         section.className = "poster-screen";
         
-        const mediaHtml = `
-            <div class="col-media">
-                <div class="img-wrapper">
-                    <img src="${collab.heroImage}" alt="${collab.client}" class="project-img cursor-pointer" data-index="${index}">
+        const textColHtml = `
+            <div class="col-text project-info-col">
+                <div class="project-tag-row">
+                    <span class="metadata txt-accent" style="font-weight: 700;">0${index + 1} // ${collab.year}</span>
+                    <span class="category-pill">${collab.category}</span>
                 </div>
-                <p class="metadata txt-white mt-1 cursor-pointer lightbox-trigger" data-index="${index}">
-                    0${index + 1} // ${collab.client} — ${collab.year}<br> 
-                    <span style="opacity: 0.85; text-decoration: underline; text-underline-offset: 3px;">[CLICK TO VIEW GALLERY]</span>
-                </p>
+                <h2 class="project-title-editorial">${collab.client}</h2>
+                <div class="project-action-row">
+                    <button class="project-view-btn lightbox-trigger" data-index="${index}">
+                        EXPLORE GALLERY ↗
+                    </button>
+                </div>
             </div>
         `;
 
-        const titleHtmlLeft = `
-            <div class="col-text" style="display:flex; justify-content:center; align-items:center;">
-                <h2 class="massive-text txt-acid-lime sideways-text">WORK</h2>
-            </div>
-        `;
-
-        const titleHtmlRight = `
-            <div class="col-text" style="display:flex; justify-content:center; align-items:center; text-align: right;">
-                <h2 class="massive-text txt-acid-lime sideways-text" style="transform: rotate(0deg); writing-mode: vertical-lr;">WORK</h2>
+        const mediaColHtml = `
+            <div class="col-media">
+                <div class="img-wrapper cursor-pointer" data-index="${index}">
+                    <img src="${collab.heroImage}" alt="${collab.client}" class="project-img">
+                </div>
             </div>
         `;
 
         section.innerHTML = `
-            <div class="layout-grid" ${!isEven ? 'style="grid-template-columns: 2fr 1fr;"' : ''}>
-                ${isEven ? (titleHtmlLeft + mediaHtml) : (mediaHtml + titleHtmlRight)}
+            <div class="layout-grid project-split-grid" style="grid-template-columns: ${isEven ? '1fr 2fr' : '2fr 1fr'};">
+                ${isEven ? (textColHtml + mediaColHtml) : (mediaColHtml + textColHtml)}
             </div>
         `;
         container.appendChild(section);
@@ -104,7 +103,25 @@ document.addEventListener("DOMContentLoaded", () => {
         allScreens.forEach(screen => observer.observe(screen));
     }
 
-    // 3. Lightbox Logic (Supports Images, Instagram Reels & Videos)
+    // 3. Email Copying Micro-interaction
+    const copyEmailBtn = document.getElementById("copy-email-btn");
+    const copyToast = document.getElementById("copy-toast");
+    if (copyEmailBtn) {
+        copyEmailBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            const email = "gorik@doubleframe.com";
+            navigator.clipboard.writeText(email).then(() => {
+                if (copyToast) {
+                    copyToast.classList.add("show");
+                    setTimeout(() => copyToast.classList.remove("show"), 2200);
+                }
+            }).catch(() => {
+                window.location.href = `mailto:${email}`;
+            });
+        });
+    }
+
+    // 4. Lightbox Logic (Supports Images, Instagram Reels & Videos)
     const openLightbox = (index) => {
         if (!portfolioData[index] || !portfolioData[index].gallery) return;
         currentGallery = portfolioData[index].gallery;
