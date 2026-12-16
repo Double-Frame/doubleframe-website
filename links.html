@@ -116,21 +116,15 @@
             width: 100%;
         }
 
-        /* Hero SVG Knockout Text Title (matches index.html hero title) */
-        .hero-svg-title {
-            width: 100%;
-            max-width: 440px;
-            height: auto;
-            display: block;
-            margin: 0 auto 1.25rem auto;
-            overflow: visible;
-        }
-
-        .hero-svg-title text {
-            stroke: rgba(255, 255, 255, 0.45);
-            stroke-width: 1.5px;
-            vector-effect: non-scaling-stroke;
-            paint-order: stroke fill;
+        h1 {
+            font-family: var(--font-header);
+            font-size: clamp(3.8rem, 15vw, 5.5rem);
+            line-height: 0.88;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+            color: var(--text-white);
+            text-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
         }
 
         .meta {
@@ -234,24 +228,7 @@
 
     <main class="container">
         <header>
-            <svg class="hero-svg-title" viewBox="0 0 1000 450" preserveAspectRatio="xMidYMid meet">
-                <defs>
-                    <pattern id="hero-photo-pattern" patternUnits="userSpaceOnUse" width="1000" height="450">
-                        <image href="./images/hero-bg.webp" width="1000" height="450" preserveAspectRatio="xMidYMid slice" />
-                    </pattern>
-                </defs>
-
-                <text x="50%" y="29%" text-anchor="middle" dominant-baseline="middle" 
-                      font-family="'Anton', sans-serif" font-size="225" font-weight="900" 
-                      letter-spacing="2" fill="url(#hero-photo-pattern)">
-                    DOUBLE
-                </text>
-                <text x="50%" y="71%" text-anchor="middle" dominant-baseline="middle" 
-                      font-family="'Anton', sans-serif" font-size="225" font-weight="900" 
-                      letter-spacing="2" fill="url(#hero-photo-pattern)">
-                    FRAME
-                </text>
-            </svg>
+            <h1>DOUBLE<br>FRAME</h1>
             <p class="meta">GORIK // PHOTOGRAPHY, FILM & VFX // <span>LEUVEN, BE</span></p>
         </header>
 
