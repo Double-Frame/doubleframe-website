@@ -291,22 +291,52 @@ body::before {
 #hero {
     background: transparent;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     padding-top: max(85px, 12vh) !important;
-    padding-bottom: 4vh !important;
+    padding-bottom: 5vh !important;
     padding-left: 4vw !important;
     padding-right: 4vw !important;
+    position: relative;
 }
 
 .hero-svg-title {
     width: 95vw;
     max-width: 1650px;
-    max-height: 85vh;
+    max-height: 75vh;
     height: auto;
     display: block;
     margin: 0 auto;
     overflow: visible;
+}
+
+.hero-subtitle {
+    text-align: center;
+    color: var(--text-white);
+    font-size: clamp(0.7rem, 1.2vw, 0.85rem);
+    letter-spacing: 0.1em;
+    margin-top: 0.4rem;
+    opacity: 0.85;
+}
+
+.hero-scroll-cue {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    opacity: 0.6;
+    transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.hero-scroll-cue:hover {
+    opacity: 1;
+    color: var(--accent-cinematic);
+    transform: translateX(-50%) translateY(3px);
 }
 
 
@@ -368,6 +398,14 @@ body::before {
     color: var(--text-white);
     text-transform: uppercase;
     margin: 0.2rem 0 0.5rem 0;
+}
+
+.project-meta-line {
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: rgba(244, 244, 244, 0.7);
+    margin-top: -0.1rem;
+    margin-bottom: 0.2rem;
 }
 
 .project-action-row {
@@ -765,9 +803,18 @@ body::before {
     }
     #hero {
         padding-top: 70px !important;
-        padding-bottom: 2vh !important;
+        padding-bottom: 4rem !important;
         padding-left: 1vw !important;
         padding-right: 1vw !important;
+    }
+    .hero-subtitle {
+        font-size: 0.68rem;
+        margin-top: 0.8rem;
+        padding: 0 1rem;
+    }
+    .hero-scroll-cue {
+        bottom: 1.25rem;
+        font-size: 0.7rem;
     }
     .hero-svg-title {
         width: 98vw;

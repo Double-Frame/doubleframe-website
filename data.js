@@ -37,7 +37,7 @@ const portfolioData = [
         ]
     },
     {
-        client: "LEUVEN CHIEFS ICEHOCKEY",
+        client: "LEUVEN CHIEFS ICE HOCKEY",
         shortTitle: "CHIEFS",
         year: "2026",
         category: "SPORTS & HIGHLIGHT REELS",

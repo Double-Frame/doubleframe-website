@@ -48,18 +48,23 @@ document.addEventListener("DOMContentLoaded", () => {
                     <span class="category-pill">${collab.category}</span>
                 </div>
                 <h2 class="project-title-editorial">${collab.client}</h2>
+                ${collab.meta ? `<p class="project-meta-line metadata">${collab.meta}</p>` : ''}
                 <div class="project-action-row">
                     <button class="project-view-btn lightbox-trigger" data-index="${index}">
-                        EXPLORE GALLERY ↗
+                        VIEW PROJECT →
                     </button>
                 </div>
             </div>
         `;
 
+        const mediaHtml = collab.previewVideo
+            ? `<video src="${collab.previewVideo}" poster="${collab.heroImage}" class="project-img" autoplay muted loop playsinline></video>`
+            : `<img src="${collab.heroImage}" alt="${collab.client}" class="project-img">`;
+
         const mediaColHtml = `
             <div class="col-media">
                 <div class="img-wrapper cursor-pointer" data-index="${index}">
-                    <img src="${collab.heroImage}" alt="${collab.client}" class="project-img">
+                    ${mediaHtml}
                 </div>
             </div>
         `;
