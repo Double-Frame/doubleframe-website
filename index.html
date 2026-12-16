@@ -87,10 +87,25 @@
         <svg class="hero-svg-title" viewBox="0 0 1000 450" preserveAspectRatio="xMidYMid meet">
             <defs>
                 <pattern id="hero-photo-pattern" patternUnits="userSpaceOnUse" width="1000" height="450">
-                    <image href="./images/hero-bg.webp" width="1000" height="450" preserveAspectRatio="none" />
+                    <image href="./images/hero-bg.webp" width="1000" height="450" preserveAspectRatio="xMidYMid slice" />
                 </pattern>
             </defs>
 
+            <!-- Bottom Layer: Outer White Line Outline for High Contrast & Legibility -->
+            <text x="50%" y="29%" text-anchor="middle" dominant-baseline="middle" 
+                  font-family="'Anton', sans-serif" font-size="225" font-weight="900" 
+                  letter-spacing="2" fill="none" 
+                  stroke="rgba(255, 255, 255, 0.75)" stroke-width="8" vector-effect="non-scaling-stroke" stroke-linejoin="round">
+                DOUBLE
+            </text>
+            <text x="50%" y="71%" text-anchor="middle" dominant-baseline="middle" 
+                  font-family="'Anton', sans-serif" font-size="225" font-weight="900" 
+                  letter-spacing="2" fill="none" 
+                  stroke="rgba(255, 255, 255, 0.75)" stroke-width="8" vector-effect="non-scaling-stroke" stroke-linejoin="round">
+                FRAME
+            </text>
+
+            <!-- Top Layer: Sharp Unstretched Photo Pattern Fill -->
             <text x="50%" y="29%" text-anchor="middle" dominant-baseline="middle" 
                   font-family="'Anton', sans-serif" font-size="225" font-weight="900" 
                   letter-spacing="2" fill="url(#hero-photo-pattern)">
