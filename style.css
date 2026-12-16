@@ -308,10 +308,7 @@ body::before {
     margin: 0 auto;
     overflow: visible;
 }
-.hero-svg-title text {
-    stroke: none;
-    filter: none;
-}
+
 
 
 /* --- FEATURED WORK & IMAGES --- */
