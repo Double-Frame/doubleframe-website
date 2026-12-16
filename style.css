@@ -317,7 +317,7 @@ body::before {
 
 @media (max-width: 768px) {
     .hero-svg-title text {
-        stroke-width: 2px !important;
+        stroke-width: 1px !important;
         stroke: rgba(255, 255, 255, 0.35) !important;
     }
 }
