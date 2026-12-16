@@ -773,6 +773,10 @@ body::before {
         width: 98vw;
         max-height: 82vh;
     }
+    .hero-svg-title text {
+        stroke-width: 2px !important;
+    }
+
 
     .nav-status {
         display: none;
