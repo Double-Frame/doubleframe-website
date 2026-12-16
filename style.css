@@ -309,11 +309,8 @@ body::before {
     overflow: visible;
 }
 .hero-svg-title text {
-    stroke: rgba(255, 255, 255, 0.45);
-    stroke-width: 2.5px;
-    vector-effect: non-scaling-stroke;
-    paint-order: stroke fill;
-    stroke-linejoin: round;
+    stroke: none;
+    filter: none;
 }
 
 
@@ -778,10 +775,6 @@ body::before {
     .hero-svg-title {
         width: 98vw;
         max-height: 82vh;
-    }
-    .hero-svg-title text {
-        stroke: none !important;
-        filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.25));
     }
 
     .nav-status {
