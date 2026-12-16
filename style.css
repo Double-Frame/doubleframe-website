@@ -308,6 +308,13 @@ body::before {
     margin: 0 auto;
     overflow: visible;
 }
+.hero-svg-title text {
+    stroke: rgba(255, 255, 255, 0.45);
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+    paint-order: stroke fill;
+}
+
 
 /* --- FEATURED WORK & IMAGES --- */
 /* --- EDITORIAL SPLIT PORTFOLIO LAYOUT --- */
