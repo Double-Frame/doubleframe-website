@@ -774,7 +774,7 @@ body::before {
         max-height: 82vh;
     }
     .hero-svg-title text {
-        stroke-width: 2px !important;
+        stroke-width: 1px !important;
     }
 
 
