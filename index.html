@@ -54,7 +54,15 @@
     <!-- PERSISTENT EDITORIAL NAVIGATION -->
     <nav class="site-nav">
         <a href="#hero" class="nav-logo">DOUBLE FRAME</a>
-        <div class="nav-links">
+        
+        <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+
+        <div id="nav-menu" class="nav-links">
+            <a href="#hero" class="mobile-only-logo">DOUBLE FRAME</a>
             <a href="#collabs-container">WORK</a>
             <a href="#about">ABOUT</a>
             <a href="#contact">CONTACT</a>
@@ -139,13 +147,16 @@
         <h2 class="massive-text txt-accent">LET'S<br>WORK</h2>
         <div class="contact-details metadata txt-white">
             <p class="email-wrapper">
-                <a href="mailto:gorik@doubleframe.com" id="copy-email-btn" title="Click to copy email">GORIK@DOUBLEFRAME.COM</a>
-                <span id="copy-toast" class="copy-toast">COPIED!</span>
+                <a href="mailto:gorik@doubleframe.be" id="copy-email-btn" title="Click to copy email">GORIK@DOUBLEFRAME.BE</a>
+                <span id="email-copy-toast" class="copy-toast">COPIED!</span>
             </p>
             <p><a href="https://www.instagram.com/doubleframe.be/" target="_blank">INSTAGRAM: @DOUBLEFRAME.BE ↗</a></p>
             <p><a href="https://doubleframe.myportfolio.com/" target="_blank">FULL ARCHIVE ↗</a></p>
             <br>
-            <a href="mailto:gorik@doubleframe.com" class="btn">REACH OUT</a>
+            <div class="btn-wrapper">
+                <a href="mailto:gorik@doubleframe.be" id="reach-out-btn" class="btn">REACH OUT</a>
+                <span id="btn-copy-toast" class="copy-toast">COPIED EMAIL!</span>
+            </div>
         </div>
     </footer>
 

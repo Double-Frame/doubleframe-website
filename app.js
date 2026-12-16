@@ -14,6 +14,28 @@ document.addEventListener("DOMContentLoaded", () => {
     let currentGallery = [];
     let currentIndex = 0;
 
+    // Mobile Hamburger Menu Toggle
+    const navToggle = document.getElementById("nav-toggle");
+    const navMenu = document.getElementById("nav-menu");
+
+    if (navToggle && navMenu) {
+        const toggleMenu = () => {
+            const isOpen = navToggle.classList.toggle("open");
+            navMenu.classList.toggle("active", isOpen);
+            document.body.style.overflow = isOpen ? "hidden" : "";
+        };
+
+        navToggle.addEventListener("click", toggleMenu);
+
+        navMenu.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navToggle.classList.remove("open");
+                navMenu.classList.remove("active");
+                document.body.style.overflow = "";
+            });
+        });
+    }
+
     // 1. Build the Collabs HTML dynamically (High-End Editorial Horizontal Split Layout)
     portfolioData.forEach((collab, index) => {
         const isEven = index % 2 === 0;
@@ -23,7 +45,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const textColHtml = `
             <div class="col-text project-info-col">
                 <div class="project-tag-row">
-                    <span class="metadata txt-accent" style="font-weight: 700;">0${index + 1} // ${collab.year}</span>
                     <span class="category-pill">${collab.category}</span>
                 </div>
                 <h2 class="project-title-editorial">${collab.client}</h2>
@@ -44,8 +65,9 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
 
         section.innerHTML = `
-            <div class="layout-grid project-split-grid" style="grid-template-columns: ${isEven ? '1fr 2fr' : '2fr 1fr'};">
-                ${isEven ? (textColHtml + mediaColHtml) : (mediaColHtml + textColHtml)}
+            <div class="layout-grid project-split-grid ${isEven ? 'split-even' : 'split-odd'}">
+                ${textColHtml}
+                ${mediaColHtml}
             </div>
         `;
         container.appendChild(section);
@@ -105,20 +127,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 3. Email Copying Micro-interaction
     const copyEmailBtn = document.getElementById("copy-email-btn");
-    const copyToast = document.getElementById("copy-toast");
+    const reachOutBtn = document.getElementById("reach-out-btn");
+    const emailToast = document.getElementById("email-copy-toast");
+    const btnToast = document.getElementById("btn-copy-toast");
+    const emailAddress = "gorik@doubleframe.be";
+
+    const handleCopy = (e, toastEl) => {
+        e.preventDefault();
+        navigator.clipboard.writeText(emailAddress).then(() => {
+            if (toastEl) {
+                toastEl.classList.add("show");
+                setTimeout(() => toastEl.classList.remove("show"), 2500);
+            }
+        }).catch(() => {});
+
+        setTimeout(() => {
+            window.location.href = `mailto:${emailAddress}`;
+        }, 300);
+    };
+
     if (copyEmailBtn) {
-        copyEmailBtn.addEventListener("click", (e) => {
-            e.preventDefault();
-            const email = "gorik@doubleframe.com";
-            navigator.clipboard.writeText(email).then(() => {
-                if (copyToast) {
-                    copyToast.classList.add("show");
-                    setTimeout(() => copyToast.classList.remove("show"), 2200);
-                }
-            }).catch(() => {
-                window.location.href = `mailto:${email}`;
-            });
-        });
+        copyEmailBtn.addEventListener("click", (e) => handleCopy(e, emailToast));
+    }
+    if (reachOutBtn) {
+        reachOutBtn.addEventListener("click", (e) => handleCopy(e, btnToast));
     }
 
     // 4. Lightbox Logic (Supports Images, Instagram Reels & Videos)
@@ -158,9 +190,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 lightboxIframe.src = item.embedUrl;
                 lightboxIframe.classList.remove("hidden");
             }
-            if (lightboxCaption && item.caption) {
+            if (lightboxCaption) {
                 lightboxCaption.innerHTML = `
-                    <p style="margin-bottom: 4px;">${item.caption}</p>
+                    ${item.caption ? `<p style="margin-bottom: 4px;">${item.caption}</p>` : ''}
                     <a href="${item.reelUrl || '#'}" target="_blank" class="lightbox-reel-link">
                         [ WATCH ON INSTAGRAM ↗ ]
                     </a>
