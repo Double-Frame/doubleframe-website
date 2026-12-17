@@ -132,9 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 3. Email Copying Micro-interaction
     const copyEmailBtn = document.getElementById("copy-email-btn");
-    const reachOutBtn = document.getElementById("reach-out-btn");
     const emailToast = document.getElementById("email-copy-toast");
-    const btnToast = document.getElementById("btn-copy-toast");
     const emailAddress = "gorik@doubleframe.be";
 
     const handleCopy = (e, toastEl) => {
@@ -153,9 +151,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (copyEmailBtn) {
         copyEmailBtn.addEventListener("click", (e) => handleCopy(e, emailToast));
-    }
-    if (reachOutBtn) {
-        reachOutBtn.addEventListener("click", (e) => handleCopy(e, btnToast));
     }
 
     // 4. Lightbox Logic (Supports Images, Instagram Reels & Videos)

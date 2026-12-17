@@ -4,6 +4,7 @@ const portfolioData = [
         shortTitle: "HET DEPOT",
         year: "2026",
         category: "CONCERT & EVENTS",
+        meta: "CONCERT PHOTOGRAPHY & REELS",
         heroImage: "./images/collabs/depot-hero.jpg",
         gallery: [
             {
@@ -24,6 +25,7 @@ const portfolioData = [
         shortTitle: "VESTROCK",
         year: "2026",
         category: "FESTIVAL",
+        meta: "FESTIVAL COVERAGE",
         heroImage: "./images/collabs/vestrock-hero.webp",
         gallery: [
             "./images/collabs/vestrock-1.jpg",
@@ -41,6 +43,7 @@ const portfolioData = [
         shortTitle: "CHIEFS",
         year: "2026",
         category: "SPORTS & HIGHLIGHT REELS",
+        meta: "HIGHLIGHT REELS & STILLS",
         heroImage: "./images/collabs/chiefs-hero.webp",
         gallery: [
             "./images/collabs/chiefs-1.jpg",
@@ -61,6 +64,7 @@ const portfolioData = [
         shortTitle: "NEPTUNUS",
         year: "2026",
         category: "SPORTS & HIGHLIGHT REELS",
+        meta: "HIGHLIGHT REELS & STILLS",
         heroImage: "./images/collabs/nept-hero.webp",
         gallery: [
             {

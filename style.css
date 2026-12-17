@@ -314,10 +314,10 @@ body::before {
 .hero-subtitle {
     text-align: center;
     color: var(--text-white);
-    font-size: clamp(0.7rem, 1.2vw, 0.85rem);
-    letter-spacing: 0.1em;
-    margin-top: 0.4rem;
-    opacity: 0.85;
+    font-size: clamp(0.7rem, 1.2vw, 0.9rem);
+    letter-spacing: 0.08em;
+    margin-top: 1.2rem;
+    opacity: 0.9;
 }
 
 .hero-scroll-cue {
