@@ -42,7 +42,7 @@ const portfolioData = [
         client: "LEUVEN CHIEFS ICE HOCKEY",
         shortTitle: "CHIEFS",
         year: "2026",
-        category: "SPORTS & HIGHLIGHT REELS",
+        category: "SPORTS",
         meta: "HIGHLIGHT REELS & STILLS",
         heroImage: "./images/collabs/chiefs-hero.webp",
         gallery: [
@@ -63,7 +63,7 @@ const portfolioData = [
         client: "NEPTUNUS BASEBALL ROTTERDAM",
         shortTitle: "NEPTUNUS",
         year: "2026",
-        category: "SPORTS & HIGHLIGHT REELS",
+        category: "SPORTS",
         meta: "HIGHLIGHT REELS & STILLS",
         heroImage: "./images/collabs/nept-hero.webp",
         gallery: [
